@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Platform Builder</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- UI Panel -->
+    <div id="ui-panel">
+      <h1>3D Builder</h1>
+
+      <div class="control-group">
+        <button id="add-box-btn" class="btn">Add Box</button>
+      </div>
+
+      <div id="box-dimensions" class="hidden">
+        <h3>Box Geometry</h3>
+        <div class="dimension-controls">
+          <div class="input-group">
+            <label>Width</label>
+            <input type="number" id="box-w" value="1" step="0.1" min="0.1">
+          </div>
+          <div class="input-group">
+            <label>Height</label>
+            <input type="number" id="box-h" value="1" step="0.1" min="0.1">
+          </div>
+          <div class="input-group">
+            <label>Depth</label>
+            <input type="number" id="box-d" value="1" step="0.1" min="0.1">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div id="editor-container">
+        <h3>Texture Editor</h3>
+        <p class="helper-text" style="color:var(--text-main); margin-bottom: 5px;">Select Face to Edit:</p>
+        <div class="face-selector">
+          <button class="face-btn active" data-face="4">Front</button>
+          <button class="face-btn" data-face="5">Back</button>
+          <button class="face-btn" data-face="2">Top</button>
+          <button class="face-btn" data-face="3">Bottom</button>
+          <button class="face-btn" data-face="1">Left</button>
+          <button class="face-btn" data-face="0">Right</button>
+        </div>
+
+        <div id="canvases-container">
+          <div class="canvas-wrapper" id="cw-0" style="display:none;"><canvas id="fabric-0" width="256"
+              height="256"></canvas></div>
+          <div class="canvas-wrapper" id="cw-1" style="display:none;"><canvas id="fabric-1" width="256"
+              height="256"></canvas></div>
+          <div class="canvas-wrapper" id="cw-2" style="display:none;"><canvas id="fabric-2" width="256"
+              height="256"></canvas></div>
+          <div class="canvas-wrapper" id="cw-3" style="display:none;"><canvas id="fabric-3" width="256"
+              height="256"></canvas></div>
+          <div class="canvas-wrapper" id="cw-4" style="display:block;"><canvas id="fabric-4" width="256"
+              height="256"></canvas></div>
+          <div class="canvas-wrapper" id="cw-5" style="display:none;"><canvas id="fabric-5" width="256"
+              height="256"></canvas></div>
+        </div>
+
+        <div class="editor-toolbar" style="margin-top: 10px;">
+          <input type="file" id="fabric-upload" accept="image/png, image/jpeg" style="display:none;">
+          <button id="fabric-add-btn" class="btn-small">Add PNG</button>
+          <button id="fabric-rotate-btn" class="btn-small" style="background: #eab308; color: #1f2937;">Rotate
+            90&deg;</button>
+          <button id="fabric-del-btn" class="btn-small btn-danger">Delete</button>
+        </div>
+
+        <div id="img-dim-panel" style="display:none; margin-top:8px;">
+          <p style="color:var(--text-main); margin-bottom:4px; font-size:0.8rem;">Image Size (px):</p>
+          <div style="display:flex; gap:8px;">
+            <div class="input-group" style="flex:1;">
+              <label>W</label>
+              <input type="number" id="img-dim-w" min="1" step="1">
+            </div>
+            <div class="input-group" style="flex:1;">
+              <label>H</label>
+              <input type="number" id="img-dim-h" min="1" step="1">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="control-group" style="flex-direction: row; gap: 10px; margin-bottom: 5px;">
+        <button id="toggle-transform-btn" class="btn-small" style="flex:1; background: #8b5cf6;">Toggle
+          Transform</button>
+        <button id="export-glb-btn" class="btn-small" style="flex:1; background: #10b981;">Export GLB</button>
+        <button id="export-obj-btn" class="btn-small" style="flex:1; background: #f59e0b;">Export OBJ</button>
+      </div>
+
+      <div class="control-group">
+        <label class="file-upload-label" for="model-upload">
+          <span>Upload Custom Model</span>
+          <input type="file" id="model-upload" accept=".glb,.gltf,.obj,.mtl" multiple>
+        </label>
+      </div>
+
+    </div>
+    <!-- WebGL Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
